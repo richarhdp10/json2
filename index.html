@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjetas Real Madrid</title>
+    <style>
+        /* Un poco de CSS opcional para que parezcan tarjetas */
+        #contenedor div {
+            border: 2px solid #5C2C90; /* Morado estilo Madrid */
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background-color: #f4f4f4;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Tarjetas de Jugadores</h2>
+    <div id="contenedor"></div>
+
+    <script>
+        // Hacemos la petición al archivo JSON local
+        fetch('jugadores.json')
+            .then(response => response.json())
+            .then(jugadores => {
+                
+                // Código de tu captura de pantalla
+                for (let i = 0; i < jugadores.length; i++) {
+                    let jugador = jugadores[i];
+                    let nombreJugador = jugador.nombre;
+                    let edadJugador = jugador.edad;
+                    let fichaJugador = jugador.ficha;
+                    
+                    let nuevaTarjeta = document.createElement("div");
+                    
+                    let tituloJugador = document.createElement("h1");
+                    tituloJugador.innerHTML = nombreJugador;
+                    nuevaTarjeta.appendChild(tituloJugador);
+                    
+                    let tituloEdad = document.createElement("h2");
+                    tituloEdad.innerHTML = "Edad: " + edadJugador;
+                    nuevaTarjeta.appendChild(tituloEdad);
+
+                    // Añado la ficha para usar la variable que aparece en tu código
+                    let textoFicha = document.createElement("p");
+                    textoFicha.innerHTML = "Posición: " + fichaJugador;
+                    nuevaTarjeta.appendChild(textoFicha);
+
+                    // Finalmente añado la tarjeta al contenedor
+                    document.getElementById("contenedor").appendChild(nuevaTarjeta);
+                }
+            })
+            .catch(error => {
+                console.error("Error al cargar el archivo JSON:", error);
+            });
+    </script>
+</body>
+</html>

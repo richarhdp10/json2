@@ -1,0 +1,22 @@
+[
+  {
+    "nombre": "Vinícius Júnior",
+    "edad": 23,
+    "ficha": "Delantero"
+  },
+  {
+    "nombre": "Jude Bellingham",
+    "edad": 20,
+    "ficha": "Centrocampista"
+  },
+  {
+    "nombre": "Luka Modrić",
+    "edad": 38,
+    "ficha": "Centrocampista"
+  },
+  {
+    "nombre": "Dani Carvajal",
+    "edad": 32,
+    "ficha": "Defensa"
+  }
+]
